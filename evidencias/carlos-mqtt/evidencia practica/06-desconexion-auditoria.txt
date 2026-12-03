@@ -1,0 +1,29 @@
+Mosquitto 2.0.22 | MQTT 5.0 | QoS 1 | Retain desactivado | Session Expiry Interval = 0
+Prueba con mosquitto_pub y mosquitto_sub. Broker de laboratorio en 127.0.0.1, sin reinicio.
+Ventana de observación tras la nueva suscripción: 1 segundo antes del evento final.
+
+notifications
+{"eventoId":"evt-clab-101","tipo":"ReporteFallaResuelto","reporteId":42}
+{"eventoId":"evt-clab-102","tipo":"ReporteFallaResuelto","reporteId":43}
+{"eventoId":"evt-clab-103","tipo":"ReporteFallaResuelto","reporteId":44}
+audit-first
+{"eventoId":"evt-clab-101","tipo":"ReporteFallaResuelto","reporteId":42}
+audit-again
+{"eventoId":"evt-clab-103","tipo":"ReporteFallaResuelto","reporteId":44}
+
+Registro del broker:
+1796289709: Sending SUBACK to sub-auditoria
+1796289709: Sending SUBACK to sub-notificaciones
+1796289709: Received PUBLISH from pub-clab (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796289709: Sending PUBLISH to sub-auditoria (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796289709: Sending PUBLISH to sub-notificaciones (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796289709: Client pub-clab disconnected.
+1796289709: Client sub-auditoria disconnected.
+1796289709: Received PUBLISH from pub-clab (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796289709: Sending PUBLISH to sub-notificaciones (d0, q1, r0, m2, 'clab/fallas/resuelta', ... (72 bytes))
+1796289709: Client pub-clab disconnected.
+1796289709: Sending SUBACK to sub-auditoria
+1796289710: Received PUBLISH from pub-clab (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796289710: Sending PUBLISH to sub-notificaciones (d0, q1, r0, m3, 'clab/fallas/resuelta', ... (72 bytes))
+1796289710: Sending PUBLISH to sub-auditoria (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796289710: Client pub-clab disconnected.

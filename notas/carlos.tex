@@ -3,6 +3,15 @@
 
 \subsection{Carlos Manotoa · MQTT aplicado a CLAB}
 
+\paragraph{MQTT, broker y QoS.}
+MQTT es un protocolo abierto y ligero de publicación y suscripción,
+especialmente útil para dispositivos IoT con recursos limitados. Opera
+sobre TCP/IP o WebSockets. Un cliente puede publicar y suscribirse. El broker
+recibe los mensajes y los distribuye según el tema. Por ejemplo,
+\texttt{hogar/+/temperatura} coincide con \texttt{hogar/sala/temperatura}.
+QoS indica la garantía de entrega por tramo: como máximo una vez (0),
+al menos una vez (1) o exactamente una vez (2) \cite{mqtt2019}.
+
 \paragraph{Arquitectura y comunicación.}
 CLAB gestiona los laboratorios informáticos de la UTEQ. Cuando el
 administrador marca una falla como resuelta, Angular envía una petición REST a
@@ -31,7 +40,9 @@ transacción que actualiza el reporte. Así, si Mosquitto está caído, un proce
 puede reintentar la publicación y el aviso se puede demorar sin deshacer la
 resolución. En MQTTX publico \texttt{ReporteFallaResuelto} en
 \texttt{clab/fallas/resuelta} y muestro el mismo mensaje en Notificaciones y
-Auditoría. La demo comprueba la entrega a dos suscriptores conectados con QoS~1.
-El broker distribuye por tópico. Con QoS~1, la confirmación es por tramo y
-pueden llegar duplicados. Cada consumidor podría reconocerlos mediante
-\texttt{eventoId} \cite{mqtt2019}.
+Auditoría. Pruebo tres envíos con QoS~1 y Retain desactivado. El primero
+llega a ambos. Desconecto Auditoría con expiración de sesión en cero y
+el segundo llega solo a Notificaciones. Al reconectar y suscribir
+Auditoría, el segundo no reaparece y el tercero vuelve a llegar a ambos
+\cite{mqtt2019}. Cada consumidor podría usar \texttt{eventoId} para
+reconocer duplicados.

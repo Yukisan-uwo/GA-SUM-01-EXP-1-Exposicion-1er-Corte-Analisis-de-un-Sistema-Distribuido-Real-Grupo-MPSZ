@@ -1,130 +1,7 @@
-% Carlos Manotoa: MQTT. Paleta, cabecera y pie heredados de main.tex.
-% Autocontenido: gráficos vectoriales TikZ, sin imágenes externas.
-% El texto de exposición se conserva en notas Beamer, ocultas por defecto.
+% Carlos Manotoa. Paleta, título y pie de página del grupo.
 \begingroup
 \section{Protocolo MQTT}
 
-% Ilustraciones vectoriales editables, sin archivos externos.
-\newcommand{\mqttIcon}[3]{%
-\begingroup
-\pgfmathtruncatemacro{\mqttIconId}{#1+3*#2}%
-\resizebox{#3}{#3}{%
-\begin{tikzpicture}[x=1cm,y=1cm,line width=.9pt,
-  line cap=round,line join=round,draw=azul]
-\path[use as bounding box] (0,0) rectangle (4,4);
-\clip (0,0) rectangle (4,4);
-\ifcase\mqttIconId
-% 0: Portátil.
-\shade[top color=white,bottom color=turquesaclaro,draw=azul,rounded corners=3pt]
- (.55,1.55)--(.38,3.43)--(2.94,3.43)--(3.15,1.55)--cycle;
-\path[fill=white,draw=turquesa] (.73,1.79)--(.59,3.23)--(2.76,3.23)--(2.92,1.79)--cycle;
-\draw[turquesa,line width=1.4pt] (1.14,2.16)--(1.72,2.83)--(2.35,2.16);
-\foreach \x/\y in {1.14/2.16,1.72/2.83,2.35/2.16}{\draw[fill=turquesaclaro] (\x,\y) circle (.16);}
-\shade[top color=azulclaro,bottom color=turquesaclaro,draw=azul]
- (.55,1.55)--(3.15,1.55)--(3.75,.82)--(.83,.82)--cycle;
-\path[fill=turquesa!35,draw=azul] (.83,.82)--(3.75,.82)--(3.64,.68)--(.85,.68)--cycle;
-\foreach \y/\xl/\xr in {1.37/.83/3.04,1.19/.94/3.20}{\draw[gris,line width=.55pt] (\xl,\y)--(\xr,\y);}
-\foreach \x in {1.05,1.36,1.67,1.98,2.29,2.60,2.91}{\draw[gris,line width=.45pt] (\x,1.48)--(\x+.13,1.08);}
-\draw[turquesa,fill=white] (1.65,1.02)--(2.52,1.02)--(2.66,.88)--(1.77,.88)--cycle;
-\or
-% 1: Servidor.
-\path[fill=white,draw=turquesa!65] (.72,2.73)
- .. controls (.18,2.75) and (.12,3.34) .. (.8,3.39)
- .. controls (.78,3.84) and (1.48,4.03) .. (1.83,3.6)
- .. controls (2.2,4.1) and (2.98,3.9) .. (3.05,3.41)
- .. controls (3.87,3.5) and (3.83,2.74) .. (3.16,2.73)--cycle;
-\path[fill=turquesa!55,draw=azul] (2.77,.6)--(3.29,.91)--(3.29,3.22)--(2.77,2.95)--cycle;
-\shade[left color=white,right color=turquesaclaro,draw=azul]
- (.85,2.95)--(1.37,3.22)--(3.29,3.22)--(2.77,2.95)--cycle;
-\shade[top color=turquesaclaro,bottom color=turquesa!40,draw=azul,rounded corners=2pt]
- (.85,.6) rectangle (2.77,2.95);
-\foreach \y in {.85,1.52,2.19}{
- \path[fill=azulclaro,draw=azul,rounded corners=2pt] (1.02,\y) rectangle (2.59,\y+.47);
- \draw[fill=turquesa] (1.24,\y+.235) circle (.065);
- \draw[turquesa,line width=1pt] (1.45,\y+.235)--(1.85,\y+.235);
- \foreach \x in {2.10,2.24,2.38}{\draw[azul,line width=1pt] (\x,\y+.12)--(\x,\y+.35);}
-}
-\path[fill=azul] (1,.45) rectangle (1.42,.60);
-\path[fill=azul] (2.18,.45) rectangle (2.6,.60);
-\or
-% 2: Notificaciones.
-\draw[fill=turquesaclaro] (2,3.53) circle (.12);
-\shade[left color=white,right color=turquesa!40,draw=azul]
- (1.13,2.15) .. controls (1.55,2.4) and (1.15,3.44) .. (2,3.44)
- .. controls (2.85,3.44) and (2.45,2.4) .. (2.87,2.15)--cycle;
-\draw[fill=turquesaclaro] (1.98,2.13) ellipse (.94 and .12);
-\path[fill=azul] (1.8,1.99) arc[start angle=180,end angle=360,radius=.2];
-\draw[turquesa] (.85,2.75) arc[start angle=205,end angle=155,radius=.65];
-\draw[turquesa] (3.15,2.75) arc[start angle=-25,end angle=25,radius=.65];
-\path[fill=white,draw=azul,rounded corners=2pt] (.47,.62) rectangle (2.78,1.75);
-\draw[turquesa] (.49,1.71)--(1.63,.93)--(2.76,1.71);
-\draw[turquesa] (.5,.65)--(1.22,1.14);
-\draw[turquesa] (2.75,.65)--(2.03,1.14);
-\draw[fill=turquesaclaro] (3.13,1.55) circle (.35);
-\shade[top color=turquesaclaro,bottom color=turquesa!45,draw=azul]
- (2.55,.48)--(2.55,.76) .. controls (2.55,1.29) and (3.7,1.29)
- .. (3.7,.76)--(3.7,.48)--cycle;
-\or
-% 3: Auditoría.
-\shade[left color=white,right color=turquesa!40,draw=azul]
- (.25,.68)--(.25,2.13) arc[start angle=180,end angle=360,x radius=.75,y radius=.22]
- --(1.75,.68) arc[start angle=0,end angle=-180,x radius=.75,y radius=.22];
-\draw[fill=azulclaro] (1,2.13) ellipse (.75 and .22);
-\foreach \y in {1.12,1.59}{\draw[turquesa] (.25,\y) arc[start angle=180,end angle=360,x radius=.75,y radius=.22];}
-\shade[top color=turquesaclaro,bottom color=turquesa!35,draw=azul,rounded corners=4pt]
- (1.2,.42) rectangle (3.65,3.34);
-\path[fill=white,draw=azul,rounded corners=2pt] (1.37,.61) rectangle (3.48,3.12);
-\path[fill=turquesaclaro,draw=azul,rounded corners=2pt] (1.91,2.99) rectangle (2.94,3.46);
-\draw[fill=turquesaclaro] (2.425,3.49) circle (.16);
-\foreach \y in {1.02,1.75,2.48}{
- \draw[turquesa] (1.63,\y) rectangle (2.08,\y+.38);
- \draw[azul,line width=1.5pt] (1.68,\y+.18)--(1.82,\y+.05)--(2.14,\y+.43);
- \draw[turquesa] (2.38,\y+.28)--(3.15,\y+.28);
- \draw[turquesa!60] (2.38,\y+.09)--(2.96,\y+.09);
-}
-\or
-% 4: Base de datos.
-\foreach \y in {.66,1.52,2.38}{
- \shade[left color=white,right color=turquesa!45,draw=azul]
- (.55,\y)--(.55,\y+.61) arc[start angle=180,end angle=360,x radius=1.45,y radius=.38]
- --(3.45,\y) arc[start angle=0,end angle=-180,x radius=1.45,y radius=.38];
- \draw[fill=azulclaro] (2,\y+.61) ellipse (1.45 and .38);
-}
-\or
-% 5: Estudiante, figura esquemática.
-\shade[top color=turquesaclaro,bottom color=turquesa!55,draw=azul]
- (.72,.4)--(.87,1.35) .. controls (1.1,1.84) and (2.9,1.84)
- .. (3.13,1.35)--(3.28,.4)--cycle;
-\path[fill=azulclaro,draw=azul] (1.72,1.55) rectangle (2.28,2.03);
-\draw[fill=white] (2,2.48) ellipse (.67 and .82);
-\path[fill=azul] (1.36,2.66) .. controls (1.1,3.49) and (2.65,3.61)
- .. (2.67,2.65)--(2.51,2.97)--(2.08,3.12)--(1.64,2.87)--cycle;
-\fill[azul] (1.76,2.54) circle (.045);
-\fill[azul] (2.24,2.54) circle (.045);
-\draw[turquesa] (1.82,2.19) .. controls (2,2.07) and (2.12,2.11) .. (2.22,2.23);
-\path[fill=turquesa,draw=azul] (1.36,3.18)--(1.36,3.5)--(2.64,3.5)--(2.64,3.18)
- .. controls (2.25,3.04) and (1.75,3.04) .. (1.36,3.18);
-\path[fill=turquesaclaro,draw=azul] (.9,3.5)--(2,3.91)--(3.12,3.5)--(2,3.1)--cycle;
-\draw[azul] (2.95,3.48)--(2.95,2.95);
-\draw[azul,line width=2pt] (2.95,2.96)--(2.95,2.79);
-\path[fill=white,draw=azul,rounded corners=2pt] (1.33,.45) rectangle (2.63,1.48);
-\path[fill=turquesaclaro,draw=azul] (1.4,.51) rectangle (2.63,1.4);
-\draw[turquesa] (1.51,.6)--(1.51,1.31);
-\draw[turquesa] (1.7,1.12)--(2.36,1.12);
-\fi
-\end{tikzpicture}}%
-\endgroup
-}
-
-\tikzset{
-  mqttlabel/.style={font=\small\bfseries,text=azul,align=center},
-  mqttdata/.style={font=\scriptsize\ttfamily,text=tinta,align=center},
-  mqttflow/.style={-{Latex[length=2.5mm]},line width=1.2pt,draw=turquesa},
-  mqttsub/.style={-{Latex[length=2mm]},dashed,line width=.8pt,draw=gris},
-  mqttpacket/.style={-{Latex[length=1.7mm]},line width=.7pt,draw=turquesa},
-  mqttillustration/.style={inner sep=0pt,outer sep=0pt}
-}
-% Reserva una línea propia encima del pie; no modifica main.tex.
 \renewcommand{\fuentes}[1]{%
   \begin{tikzpicture}[remember picture,overlay]
     \node[anchor=south west,font=\tiny,text=gris]
@@ -133,184 +10,167 @@
   \end{tikzpicture}%
 }
 
-% ------------------------------------------------------------
-% 1. Arquitectura y secuencias QoS
-% ------------------------------------------------------------
-\begin{frame}{MQTT · Arquitectura y QoS}
+\begin{frame}{¿Qué es MQTT?}
 \begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)}]
-  \node[mqttillustration] (pub) at (2.0,5.7) {\mqttIcon{0}{0}{2.65cm}};
-  \node[mqttillustration] (broker) at (7.5,5.7) {\mqttIcon{1}{0}{2.75cm}};
-  \node[mqttillustration] (suba) at (13.2,6.65) {\mqttIcon{2}{0}{1.8cm}};
-  \node[mqttillustration] (subb) at (13.2,4.65) {\mqttIcon{0}{1}{1.8cm}};
-  \node[mqttlabel] at (2.0,4.15) {Publicador};
-  \node[mqttlabel] at (7.5,4.15) {Broker MQTT};
-  \node[mqttlabel] at (13.2,5.6) {Suscriptor A};
-  \node[mqttlabel] at (13.2,3.6) {Suscriptor B};
-  \node[mqttdata] at (2.0,7.35) {TCP/IP};
-  \draw[mqttflow] (3.4,5.7) -- node[above,font=\scriptsize]{PUBLISH} (6.0,5.7);
-  \draw[mqttflow] (9.0,5.7) -- (10.0,5.7) |- (12.2,6.65);
-  \draw[mqttflow] (10.0,5.7) |- (12.2,4.65);
-  \node[mqttdata] at (9.55,7.25) {clab/fallas/resuelta};
-  \draw[draw=turquesa!35] (.8,3.35) -- (15.2,3.35);
+  \node[anchor=west,inner sep=0pt,text=azul,font=\fontsize{34}{36}\selectfont\bfseries]
+    at (1,6.14) {MQTT};
+  \node[anchor=west,inner sep=0pt,text=gris,font=\small]
+    at (1,5.35) {Message Queuing Telemetry Transport};
+  \node[anchor=west,inner sep=0pt,text=azul,align=left,font=\Large\bfseries]
+    at (1,4.22) {Protocolo abierto de\\mensajería ligera};
+  \node[anchor=west,inner sep=0pt,text=tinta,font=\normalsize]
+    at (1,3.20) {Publicación y suscripción};
+  \draw[turquesa!45] (1,2.41) -- (7.70,2.41);
+  \node[anchor=west,inner sep=0pt,text=tinta,font=\small]
+    at (1,1.94) {TCP/IP o WebSockets};
 
-  % Cada diagrama muestra un único tramo emisor--receptor MQTT.
-  \foreach \x/\q in {0.75/0,5.65/1,10.55/2}{
-    \node[mqttlabel,anchor=west] at (\x,3.0) {QoS \q};
-    \node[font=\scriptsize,text=gris] at (\x+.65,2.58) {Emisor};
-    \node[font=\scriptsize,text=gris] at (\x+3.5,2.58) {Receptor};
-    \draw[draw=gris!35] (\x+.65,2.37) -- (\x+.65,.98);
-    \draw[draw=gris!35] (\x+3.5,2.37) -- (\x+3.5,.98);
+  \fill[azul] (8.75,1.16) rectangle (15,7.16);
+  \node[anchor=west,inner sep=0pt,text=white,font=\large\bfseries]
+    at (9.27,6.56) {Internet de las cosas (IoT)};
+  % Batería, ancho de banda y ondas de radio segmentadas.
+  \begin{scope}[shift={(9.75,5.20)},draw=white,line width=.9pt,
+      line cap=round,line join=round]
+    \draw[rounded corners=1pt] (-.34,-.2) rectangle (.28,.2);
+    \draw (.28,-.08) -- (.37,-.08) -- (.37,.08) -- (.28,.08);
+    \fill[white] (-.26,-.12) rectangle (-.10,.12);
+  \end{scope}
+  \begin{scope}[shift={(9.75,3.96)},draw=white,line width=.9pt,line cap=round]
+    \draw[opacity=.45] (-.36,0) -- (.34,0);
+    \foreach \x/\height in {-.23/.13,0/.24,.23/.36}{
+      \draw[line width=2.4pt] (\x,0) -- (\x,\height);
+    }
+  \end{scope}
+  \begin{scope}[shift={(9.75,2.64)},draw=white,line width=.9pt,line cap=round]
+    \fill[white] (0,-.22) circle (.045);
+    \draw (-.16,-.09) .. controls (-.08,.02) and (.08,.02) .. (.16,-.09);
+    \draw[dashed] (-.31,.06) .. controls (-.16,.28) and (.16,.28) .. (.31,.06);
+  \end{scope}
+  \foreach \y/\label in {5.20/Recursos limitados,3.96/Poco ancho de banda,2.64/Redes inestables}{
+    \node[anchor=west,inner sep=0pt,text=white,font=\normalsize]
+      at (10.43,\y) {\label};
   }
-  \draw[mqttpacket] (1.4,2.12) -- node[above,font=\scriptsize]{PUBLISH} (4.25,2.12);
-  \draw[mqttpacket] (6.3,2.12) -- node[above,font=\scriptsize]{PUBLISH} (9.15,2.12);
-  \draw[mqttpacket] (9.15,1.51) -- node[above,font=\scriptsize]{PUBACK} (6.3,1.51);
-  \draw[mqttpacket] (11.2,2.22) -- node[above,font=\scriptsize]{PUBLISH} (14.05,2.22);
-  \draw[mqttpacket] (14.05,1.84) -- node[above,font=\scriptsize]{PUBREC} (11.2,1.84);
-  \draw[mqttpacket] (11.2,1.46) -- node[above,font=\scriptsize]{PUBREL} (14.05,1.46);
-  \draw[mqttpacket] (14.05,1.08) -- node[above,font=\scriptsize]{PUBCOMP} (11.2,1.08);
 \end{tikzpicture}
-\fuentes{\cite{shahri2022mqtt,im2023emqtt,innamorati2026mqtt}}
+\fuentes{\cite{mqtt2019,shahri2022mqtt,im2023emqtt,innamorati2026mqtt}}
 \note{
-En este gráfico vemos cómo MQTT comunica a un publicador
-con varios suscriptores. El publicador envía el mensaje al
-broker, asociado a un tópico. El broker identifica las
-suscripciones que coinciden y distribuye el mensaje.
-Así, el publicador no necesita conocer a cada receptor.
-
-\par
-En nuestro ejemplo, el tópico es
-\texttt{clab/fallas/resuelta}. Las barras separan los niveles
-de su jerarquía. Un mismo cliente puede publicar mensajes
-y también suscribirse para recibirlos.
-
-\par
-Los diagramas inferiores muestran los intercambios de cada
-nivel QoS. Con QoS 0 se envía PUBLISH sin confirmación MQTT
-y el mensaje puede perderse. QoS 1 añade PUBACK, pero puede
-producir duplicados. QoS 2 utiliza cuatro paquetes para
-entregar exactamente una vez en ese intercambio.
-
-\par
-Hay que distinguir la comunicación del publicador con el
-broker de la comunicación del broker con el suscriptor.
-Una confirmación del broker no demuestra que el consumidor
-haya completado su tarea. Tampoco QoS establece cuánto
-tardará en llegar el mensaje.
+MQTT es un estándar abierto pensado para intercambiar mensajes con poco gasto
+de recursos y ancho de banda. Por eso es común en el Internet de las cosas,
+por ejemplo en sensores de temperatura. Puede usarse sobre TCP/IP o sobre
+WebSockets. Un cliente puede mantener la conexión y recibir novedades cuando
+llegan. En la siguiente diapositiva se ve cómo el broker decide a quién
+enviar cada mensaje.
 }
 \end{frame}
 
-% ------------------------------------------------------------
-% 2. Demostración local. Datos esperados, no evidencia fabricada.
-% ------------------------------------------------------------
-\begin{frame}{Demo CLAB · Mosquitto y MQTTX}
+\begin{frame}{¿Cómo funciona MQTT?}
 \begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)}]
-  \node[mqttillustration] at (2.05,5.45) {\mqttIcon{0}{0}{2.65cm}};
-  \node[mqttillustration] at (7.5,5.45) {\mqttIcon{1}{0}{2.65cm}};
-  \node[mqttillustration] at (13.2,6.2) {\mqttIcon{0}{0}{1.8cm}};
-  \node[mqttillustration] at (13.2,4.1) {\mqttIcon{0}{0}{1.8cm}};
-  \node[mqttlabel] at (2.05,7.25) {MQTTX};
-  \node[mqttlabel] at (7.5,7.25) {Mosquitto};
-  \node[mqttdata] at (7.5,6.9) {127.0.0.1:1883};
-  \node[mqttdata] at (2.05,3.95) {pub-clab};
-  \node[mqttlabel] at (13.2,7.25) {MQTTX};
-  \node[mqttdata] at (13.2,5.15) {sub-notificaciones};
-  \node[mqttdata] at (13.2,3.05) {sub-auditoria};
-  \draw[mqttflow] (3.4,5.45) -- node[above,font=\scriptsize]{PUBLISH} (6.0,5.45);
-  \draw[mqttflow] (9.0,5.3) -- (10.0,5.3) |- (12.2,6.0);
-  \draw[mqttflow] (10.0,5.3) |- (12.2,3.9);
-  \draw[mqttsub] (12.2,6.5) -- node[above,font=\scriptsize]{SUBSCRIBE} (9.0,6.5);
-  \draw[mqttsub] (12.2,4.4) -- (10.5,4.4) -- (9.0,4.85);
-  \node[mqttdata] at (7.5,3.85) {QoS 1\quad Retain 0};
-  \node[mqttdata,font=\small\ttfamily] at (7.5,2.75) {clab/fallas/resuelta};
-  \draw[draw=turquesa!35] (.8,2.3) -- (15.2,2.3);
-  \node[mqttdata,text=gris] at (2.4,1.9) {eventoId};
-  \node[mqttdata,text=gris] at (7.8,1.9) {tipo};
-  \node[mqttdata,text=gris] at (13.3,1.9) {reporteId};
-  \node[mqttlabel] at (2.4,1.4) {evt-clab-001};
-  \node[mqttdata,font=\small\ttfamily] at (7.8,1.4) {ReporteFallaResuelto};
-  \node[mqttlabel,font=\Large\bfseries] at (13.3,1.4) {42};
+  \tikzset{mqttrole/.style={fill=azulclaro,draw=turquesa!45,rounded corners=4pt,
+    minimum width=2.75cm,minimum height=1.24cm,text=azul,align=center,
+    font=\normalsize\bfseries}}
+  \node[mqttrole] (sensor) at (2.51,4.67) {Sensor\\[-1pt]\normalfont\small Publicador};
+  \node[mqttrole,fill=azul,draw=azul,text=white] (broker) at (8,4.67) {Broker};
+  \node[mqttrole] (app) at (13.49,4.67) {App\\[-1pt]\normalfont\small Suscriptora};
+  \draw[-{Latex[length=2.4mm]},line width=1pt,turquesa]
+    (sensor.east) -- node[above,font=\small\bfseries,text=azul] {Publica} (broker.west);
+  \draw[-{Latex[length=2.4mm]},line width=1pt,turquesa]
+    (broker.east) -- node[above,font=\small\bfseries,text=azul] {Entrega} (app.west);
+  \draw[-{Latex[length=2.4mm]},dashed,draw=gris]
+    (app.north) -- (13.49,6.22) -- node[above,font=\small,text=tinta]
+    {Suscripción \enspace \texttt{hogar/+/temperatura}} (8,6.22) -- (broker.north);
+  \node[font=\normalsize\ttfamily,text=azul] at (8,3.40) {hogar/sala/temperatura};
+  \node[font=\small,text=gris] at (8,2.98) {El comodín \texttt{+} coincide con \texttt{sala}};
+  \draw[turquesa!40] (1.14,2.46) -- (14.86,2.46);
+
+  \node[anchor=west,inner sep=0pt,font=\small\bfseries,text=azul]
+    at (1.14,1.72) {QoS por tramo};
+  \foreach \x/\n/\label in {5.30/0/Como máximo una vez,8.97/1/Al menos una vez,12.64/2/Exactamente una vez}{
+    \node[font=\large\bfseries,text=azul] at (\x,1.96) {\n};
+    \node[font=\small,text=tinta] at (\x,1.38) {\label};
+  }
 \end{tikzpicture}
-\fuentes{\cite{mqtt2019,mosquitto_pub,mosquitto_sub}; \href{https://mqttx.app/docs}{MQTTX}}
+\fuentes{\cite{mqtt2019}\enspace
+  \href{https://mosquitto.org/}{Eclipse Mosquitto}\enspace
+  \href{https://docs.aws.amazon.com/iot/latest/developerguide/mqtt.html}{AWS IoT Core}}
 \note{
-En la práctica, MQTTX representa al backend y a los dos consumidores.
-Mosquitto recibe las conexiones MQTT 5.0 por TCP en
-\texttt{127.0.0.1:1883}. Cada conexión tiene su propio identificador.
+Sensores, aplicaciones y servicios pueden publicar o suscribirse. Mosquitto y
+AWS IoT Core son ejemplos de broker. La aplicación
+se suscribe y recibe novedades cuando se publican. Así evita consultar
+constantemente el valor. En el ejemplo, \texttt{+} coincide con un solo nivel
+del tema, así que la aplicación recibe \texttt{hogar/sala/temperatura}.
 
 \par
-Primero suscribo \texttt{sub-notificaciones} y \texttt{sub-auditoria}
-a \texttt{clab/fallas/resuelta} con QoS 1. Luego, desde
-\texttt{pub-clab}, publico \texttt{ReporteFallaResuelto}
-con QoS 1 y Retain desactivado.
-
-\par
-El JSON tiene tres campos. \texttt{eventoId} identifica el mensaje de
-negocio, \texttt{tipo} indica que la falla se resolvió y
-\texttt{reporteId} identifica el reporte ficticio 42. Muestro el
-mismo JSON en las dos recepciones. Los PUBACK del registro del broker
-confirman la recepción MQTT en cada tramo.
-
-\par
-Los clientes de prueba simulan componentes de CLAB. La demostración
-comprueba la distribución del evento con los dos suscriptores conectados.
+QoS significa calidad de servicio. Describe la garantía de entrega en cada
+tramo. QoS 0 se envía sin confirmación MQTT. QoS 1 confirma con \texttt{PUBACK}
+y admite duplicados. QoS 2 usa cuatro paquetes para entregar exactamente una
+vez en ese tramo. Una confirmación MQTT indica recepción del mensaje.
+El resultado de la tarea del consumidor se comprueba por separado.
 }
 \end{frame}
 
-% ------------------------------------------------------------
-% 3. CLAB: flujo documentado e integración propuesta.
-% ------------------------------------------------------------
-\begin{frame}{CLAB · MQTT al resolver una falla}
+\begin{frame}{Práctica con MQTT y aplicación en CLAB}
 \begin{tikzpicture}[remember picture,overlay,shift={(current page.south west)}]
-  \node[mqttlabel,anchor=west] at (1,7.35) {Flujo actual};
-  \node[mqttillustration] at (2.1,6.15) {\mqttIcon{0}{0}{1.9cm}};
-  \node[mqttillustration] at (7.8,6.15) {\mqttIcon{1}{0}{1.9cm}};
-  \node[mqttillustration] at (13.25,6.15) {\mqttIcon{1}{1}{1.9cm}};
-  \node[mqttlabel] at (2.1,5.03) {Angular};
-  \node[mqttlabel] at (7.8,5.03) {Spring Boot};
-  \node[mqttlabel] at (13.25,5.03) {PostgreSQL};
-  \draw[mqttflow] (3.2,6.15) -- node[above,font=\scriptsize]{REST · Marcar como resuelta} (6.7,6.15);
-  \draw[mqttflow] (8.9,6.15) -- node[above,font=\scriptsize]{Guarda estado y seguimiento} (12.15,6.15);
+  \fill[azul] (1.12,2.30) rectangle (6.78,7.10);
+  \node[anchor=west,inner sep=0pt,text=white,font=\large\bfseries]
+    at (1.48,6.55) {Prueba con MQTTX};
+  \node[anchor=west,inner sep=0pt,text=white!82,font=\small]
+    at (1.48,6.02) {Broker local Mosquitto};
+  \draw[white!40] (1.48,5.57) -- (6.42,5.57);
+  \node[anchor=west,inner sep=0pt,text=white,font=\normalsize\bfseries]
+    at (1.48,5.10) {Falla resuelta};
+  \node[anchor=west,inner sep=0pt,text=white,font=\small\ttfamily]
+    at (1.48,4.57) {clab/fallas/resuelta};
+  \node[anchor=west,inner sep=0pt,text=white,font=\small\ttfamily]
+    at (1.48,4.07) {ReporteFallaResuelto};
+  \node[anchor=west,inner sep=0pt,text=white!85,font=\small]
+    at (1.48,3.24) {Reporte ficticio 42 \enspace QoS 1};
 
-  \node[mqttlabel,anchor=west] at (1,4.02) {Integración propuesta};
-  \draw[propuesta] (7.8,4.76) -- (7.8,3.92);
-  \node[mqttdata,anchor=west] at (8.1,4.36) {ReporteFallaResuelto};
-  \node[mqttillustration] at (7.8,3.0) {\mqttIcon{1}{0}{1.75cm}};
-  \node[mqttlabel] at (7.8,1.98) {Mosquitto};
-  \node[mqttlabel,font=\scriptsize\bfseries] (notifica) at (13.15,3.57) {Notificaciones\\[-.5mm]\normalfont Aviso al docente};
-  \node[mqttlabel,font=\scriptsize\bfseries] (audita) at (13.15,2.34) {Auditoría\\[-.5mm]\normalfont Registro de la resolución};
-  \draw[propuesta] (8.75,3.0) -- (9.75,3.0) |- (notifica.west);
-  \draw[propuesta] (9.75,3.0) |- (audita.west);
+  \node[anchor=west,inner sep=0pt,text=azul,font=\large\bfseries]
+    at (7.55,6.62) {Integración propuesta en CLAB};
 
-  \node[mqttdata,text=turquesa,anchor=west] at (1,3.34) {clab/fallas/resuelta};
-  \node[mqttdata,anchor=west] at (1,2.68) {QoS 1 + eventoId};
-  \draw[draw=turquesa!35] (.8,1.65) -- (15.2,1.65);
-  \node[font=\scriptsize,text=tinta,anchor=west] at (1,1.24) {\textbf{Ventaja} \enspace Consumidores independientes};
-  \node[font=\scriptsize,text=tinta,anchor=west] at (7.4,1.24) {\textbf{Coste} \enspace Broker, reintentos y deduplicación};
+  \node[fill=azulclaro,rounded corners=4pt,text=azul,align=center,
+    minimum width=2.40cm,minimum height=1.14cm,font=\small\bfseries]
+    (backend) at (8.86,4.61) {Spring Boot\\[-1pt]\normalfont Guarda la resolución};
+  \node[fill=azul,rounded corners=4pt,text=white,minimum width=1.92cm,
+    minimum height=.82cm,font=\small\bfseries] (mosquitto) at (11.62,4.61) {Mosquitto};
+  \node[anchor=west,inner sep=0pt,text=azul,align=left,font=\small\bfseries]
+    (notify) at (12.90,5.70) {Notificaciones\\[-1pt]\normalfont Avisa al docente};
+  \node[anchor=west,inner sep=0pt,text=azul,align=left,font=\small\bfseries]
+    (audit) at (12.90,3.56) {Auditoría\\[-1pt]\normalfont Registra el cambio};
+  \draw[-{Latex[length=2mm]},line width=.9pt,turquesa]
+    (backend.east) -- (mosquitto.west);
+  \draw[-{Latex[length=2mm]},line width=.9pt,turquesa]
+    (mosquitto.north) |- (notify.west);
+  \draw[-{Latex[length=2mm]},line width=.9pt,turquesa]
+    (mosquitto.south) |- (audit.west);
+
+  \fill[azulclaro] (1.12,1.15) rectangle (15.08,1.95);
+  \node[anchor=west,inner sep=0pt,text=tinta,font=\small]
+    at (1.48,1.55) {\textbf{Recepciones} \enspace Ambos conectados: 2 \quad Auditoría desconectada: 1 \quad Tras reconectar: 2};
 \end{tikzpicture}
-\fuentes{\cite[secs.~3 y 6.2.8, CU-04]{clab2026}; \cite{mqtt2019}}
+\fuentes{\cite[caso CU-04]{clab2026}\enspace
+  \cite{mosquitto_pub,mosquitto_sub}\enspace
+  \href{https://mqttx.app/docs}{MQTTX}\enspace
+  \href{https://github.com/Yukisan-uwo/GA-SUM-01-EXP-1-Exposicion-1er-Corte-Analisis-de-un-Sistema-Distribuido-Real-Grupo-MPSZ/blob/main/demo/PRACTICA-CLAB.md\#evidencia}{Evidencias}}
 \note{
-CLAB gestiona los laboratorios informáticos de la UTEQ. Según su
-documentación, un administrador marca la falla como resuelta
-desde Angular. Spring Boot recibe la petición REST, actualiza el
-estado en PostgreSQL y registra el seguimiento. El caso de uso
-también contempla avisar al docente que reportó la falla.
+Mosquitto escucha en \texttt{127.0.0.1:1883}. En la demo uso QoS 1 y dejo
+Retain desactivado. Primero compruebo que ambos clientes estén suscritos. Desde
+\texttt{pub-clab} publico un evento para el reporte ficticio 42 y verifico
+que ambos clientes reciban el mismo \texttt{eventoId}. En esta prueba
+MQTTX simula los tres componentes y Mosquitto distribuye el mensaje.
 
 \par
-Las flechas discontinuas muestran la propuesta. Spring Boot podría
-publicar el evento en Mosquitto una vez confirmada la transacción.
-El módulo de Notificaciones podría generar el aviso y el de
-Auditoría registrar la resolución. Ambos consumirían el mismo evento
-de forma independiente. El seguimiento del reporte seguiría en la
-transacción de CLAB.
+Desconecto Auditoría con Clean Start y expiración de sesión en cero.
+Publico otro evento y compruebo que solo lo recibe Notificaciones.
+Reconecto y verifico la suscripción de Auditoría. El evento anterior
+no aparece en esa sesión y un tercer envío vuelve a llegar a ambos.
 
 \par
-La ventaja es que el módulo de fallas puede comunicar la resolución
-sin llamar directamente a cada consumidor. QoS 1 admite duplicados,
-así que cada consumidor usaría \texttt{eventoId} para evitar repetir
-sus efectos. Para afrontar una caída del broker entre el guardado
-y la publicación, se podría guardar el evento pendiente en PostgreSQL
-junto con el cambio de estado y publicarlo desde un proceso con
-reintentos. En un despliegue real también habría que operar el broker
-y configurar TLS y permisos por tópico.
+En CLAB, el administrador marca la falla como resuelta y Spring Boot guarda
+el cambio en PostgreSQL. La integración propuesta podría guardar el evento
+pendiente en la misma transacción para enviarlo después. Si el broker cae,
+el envío puede reintentarse. Cada consumidor puede usar \texttt{eventoId}
+para reconocer duplicados. Así, el reporte queda resuelto aunque el aviso
+se demore.
 }
 \end{frame}
+
 \endgroup

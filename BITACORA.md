@@ -484,3 +484,29 @@ Utilicé ChatGPT como apoyo para localizar los apartados académicos pertinentes
 
 ---
 
+### Refuerzo de la explicación teórica de MQTT
+
+**Integrante:** Carlos Manotoa.
+
+- Se revisó la primera diapositiva del bloque de MQTT para explicar qué
+  hace el protocolo, cómo el broker distribuye por tópicos y qué
+  garantía ofrece cada nivel de QoS por tramo.
+- Se incorporó el mismo marco en el guion de Carlos para enlazar la
+  teoría con la demo de CLAB. Se verificaron los dos PDF compilados.
+
+### 3 de diciembre de 2026 · Rediseño del bloque MQTT
+
+**Integrante:** Carlos Manotoa.
+
+- Se reorganizaron las tres diapositivas para presentar la definición de
+  MQTT, el flujo de publicación y suscripción, y la práctica aplicada a CLAB.
+- Se actualizó el guion y se recompilaron la presentación y las notas.
+
+### 3 de diciembre de 2026 · Prueba de desconexión en MQTT
+
+**Integrante:** Carlos Manotoa.
+
+- Se añadió un escenario con tres publicaciones. Auditoría se desconecta
+  antes de la segunda y vuelve a suscribirse antes de la tercera.
+- Se verificó el resultado con clientes de línea de comandos de Mosquitto
+  y se guardó la traza. La guía describe cómo repetirlo en MQTTX Desktop.
