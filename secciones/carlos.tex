@@ -144,7 +144,7 @@ El resultado de la tarea del consumidor se comprueba por separado.
 
   \fill[azulclaro] (1.12,1.15) rectangle (15.08,1.95);
   \node[anchor=west,inner sep=0pt,text=tinta,font=\small]
-    at (1.48,1.55) {\textbf{Recepciones} \enspace Ambos conectados: 2 \quad Auditoría desconectada: 1 \quad Tras reconectar: 2};
+    at (1.48,1.55) {\textbf{Recepciones} \enspace Primer envío: ambos \quad Segundo: Auditoría al instante, Notificaciones al volver};
 \end{tikzpicture}
 \fuentes{\cite[caso CU-04]{clab2026}\enspace
   \cite{mosquitto_pub,mosquitto_sub}\enspace
@@ -158,10 +158,10 @@ que ambos clientes reciban el mismo \texttt{eventoId}. En esta prueba
 MQTTX simula los tres componentes y Mosquitto distribuye el mensaje.
 
 \par
-Desconecto Auditoría con Clean Start y expiración de sesión en cero.
-Publico otro evento y compruebo que solo lo recibe Notificaciones.
-Reconecto y verifico la suscripción de Auditoría. El evento anterior
-no aparece en esa sesión y un tercer envío vuelve a llegar a ambos.
+Desconecto solo Notificaciones. Su sesión conserva la suscripción durante
+300 segundos. Publico un segundo evento y Auditoría lo recibe en el momento.
+Reconecto Notificaciones con el mismo ID y Clean Start desactivado.
+Mosquitto reanuda la sesión y entrega el evento pendiente.
 
 \par
 En CLAB, el administrador marca la falla como resuelta y Spring Boot guarda

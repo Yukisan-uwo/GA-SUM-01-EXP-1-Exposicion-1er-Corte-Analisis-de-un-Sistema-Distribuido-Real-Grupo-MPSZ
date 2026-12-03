@@ -40,9 +40,8 @@ transacción que actualiza el reporte. Así, si Mosquitto está caído, un proce
 puede reintentar la publicación y el aviso se puede demorar sin deshacer la
 resolución. En MQTTX publico \texttt{ReporteFallaResuelto} en
 \texttt{clab/fallas/resuelta} y muestro el mismo mensaje en Notificaciones y
-Auditoría. Pruebo tres envíos con QoS~1 y Retain desactivado. El primero
-llega a ambos. Desconecto Auditoría con expiración de sesión en cero y
-el segundo llega solo a Notificaciones. Al reconectar y suscribir
-Auditoría, el segundo no reaparece y el tercero vuelve a llegar a ambos
-\cite{mqtt2019}. Cada consumidor podría usar \texttt{eventoId} para
-reconocer duplicados.
+Auditoría. Hago dos envíos con QoS~1 y Retain desactivado. El primero
+llega a ambos. Desconecto Notificaciones y publico el segundo.
+Auditoría lo recibe de inmediato. Notificaciones recupera ese mismo
+evento al reanudar su sesión con el mismo ID antes de que expiren los
+300 segundos \cite{mqtt2019}.

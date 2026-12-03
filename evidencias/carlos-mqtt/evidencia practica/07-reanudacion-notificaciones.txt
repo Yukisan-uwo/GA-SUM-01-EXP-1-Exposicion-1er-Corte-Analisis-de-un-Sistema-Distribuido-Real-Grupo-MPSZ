@@ -1,0 +1,28 @@
+Mosquitto 2.0.22 | MQTT 5.0 | QoS 1 | Retain desactivado
+Notificaciones: Clean Start desactivado, Session Expiry Interval = 300 s.
+Broker local sin reinicio. Prueba con mosquitto_pub y mosquitto_sub.
+Notificaciones antes de desconectar
+{"eventoId":"evt-clab-201","tipo":"ReporteFallaResuelto","reporteId":42}
+Auditoría
+{"eventoId":"evt-clab-201","tipo":"ReporteFallaResuelto","reporteId":42}
+{"eventoId":"evt-clab-202","tipo":"ReporteFallaResuelto","reporteId":43}
+Notificaciones tras reconectar
+{"eventoId":"evt-clab-202","tipo":"ReporteFallaResuelto","reporteId":43}
+Registro del broker:
+1796302881: Sending CONNACK to sub-notificaciones (0, 0)
+1796302881: Sending SUBACK to sub-notificaciones
+1796302881: Sending CONNACK to sub-auditoria (0, 0)
+1796302881: Sending SUBACK to sub-auditoria
+1796302881: Sending CONNACK to pub-clab (0, 0)
+1796302881: Received PUBLISH from pub-clab (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796302881: Sending PUBLISH to sub-notificaciones (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796302881: Sending PUBLISH to sub-auditoria (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796302881: Client pub-clab disconnected.
+1796302881: Client sub-notificaciones disconnected.
+1796302881: Sending CONNACK to pub-clab (0, 0)
+1796302881: Received PUBLISH from pub-clab (d0, q1, r0, m1, 'clab/fallas/resuelta', ... (72 bytes))
+1796302881: Sending PUBLISH to sub-auditoria (d0, q1, r0, m2, 'clab/fallas/resuelta', ... (72 bytes))
+1796302881: Client pub-clab disconnected.
+1796302881: Sending CONNACK to sub-notificaciones (1, 0)
+1796302881: Sending PUBLISH to sub-notificaciones (d0, q1, r0, m2, 'clab/fallas/resuelta', ... (72 bytes))
+1796302881: Sending SUBACK to sub-notificaciones

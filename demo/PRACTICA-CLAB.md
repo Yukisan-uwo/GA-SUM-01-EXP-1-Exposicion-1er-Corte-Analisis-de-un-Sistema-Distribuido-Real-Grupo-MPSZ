@@ -26,54 +26,49 @@ en la práctica, ya que el broker de demostración permite el acceso anónimo.
 2. En cada suscriptor, elegir **New Subscription** y registrar
    `clab/fallas/resuelta` con **QoS 1**.
 3. En `pub-clab`, seleccionar el formato **JSON**, escribir el mismo
-   tópico, elegir **QoS 1** y dejar **Retain** desactivado. Publicar:
+   tópico, elegir **QoS 1** y dejar **Retain** desactivado. Preparar el JSON del primer envío:
 
    ```json
    {
-     "eventoId": "evt-clab-001",
+     "eventoId": "evt-clab-201",
      "tipo": "ReporteFallaResuelto",
      "reporteId": 42
    }
    ```
 
-4. Abrir cada suscriptor y comprobar que muestra el mismo tópico y JSON.
-   `eventoId` identifica el evento para que un consumidor pueda detectar
-   duplicados. `reporteId` identifica el reporte ficticio.
+El identificador del evento permite reconocer duplicados. El número de
+reporte corresponde a la falla ficticia.
 
-### Prueba de desconexión y reconexión de Auditoría
+### Dos envíos con una sesión persistente en Notificaciones
 
-Antes de conectar `sub-auditoria`, abre los ajustes avanzados de MQTT 5.0
-y activa **Clean Start**. Configura **Session Expiry Interval** en **0 segundos**
-para que la sesión termine al desconectarse. Mantén el tópico
-`clab/fallas/resuelta`, **QoS 1** y **Retain** desactivado en las tres
-publicaciones. Reutiliza el JSON anterior, cambiando solo `eventoId` y
-`reporteId` según la tabla. Si esos ID ya aparecen en el historial de MQTTX,
-usa tres nuevos para distinguir la ejecución.
+Si Notificaciones ya está conectada, desconéctala para editar su perfil.
+Antes del primer envío, abre en `sub-notificaciones` los ajustes avanzados de
+MQTT 5.0 y configura **Clean Start** desactivado y
+**Session Expiry Interval** en **300 segundos**. Conecta el cliente y
+confirma su suscripción con **QoS 1**. Mantén el mismo ID
+`sub-notificaciones` al reconectar.
 
-| Evento | Reporte | Estado de Auditoría | Notificaciones | Auditoría |
-|---|---|---|---|---|
-| `evt-clab-101` | 42 | Conectada y suscrita | Recibe | Recibe |
-| `evt-clab-102` | 43 | Desconectada | Recibe | Sin recepción |
-| `evt-clab-103` | 44 | Reconectada y suscrita | Recibe | Recibe |
+En los dos envíos usa el tópico `clab/fallas/resuelta`, **QoS 1** y **Retain**
+desactivado. Puedes reutilizar el JSON anterior y ajustar los campos
+`eventoId` y `reporteId` según la tabla.
 
-1. Con ambos suscriptores conectados, publica el **101** y compara el
-   `eventoId` recibido en ambos.
-2. Pulsa **Disconnect** solo en `sub-auditoria`. Confirma que quedó
-   desconectada mientras `sub-notificaciones` sigue en línea. Publica el
-   **102** y muestra su recepción en Notificaciones.
-3. Reconecta Auditoría y verifica que vuelva a estar suscrita al tópico
-   con QoS 1. Si MQTTX no repone la suscripción, agrégala de nuevo.
-   Revisa que el **102** no aparezca en Auditoría.
-4. Publica el **103** y verifica que ambos clientes lo reciban. Este
-   último envío comprueba que la suscripción de Auditoría volvió a funcionar.
+| Evento | Reporte | Auditoría | Notificaciones |
+|---|---|---|---|
+| `evt-clab-201` | 42 | Recibe en el momento | Recibe en el momento |
+| `evt-clab-202` | 43 | Recibe en el momento | Recibe al reconectar |
 
-Con expiración 0, el broker descarta el estado de sesión de Auditoría tras
-la desconexión. Con Retain desactivado, el **102** tampoco queda como
-último valor retenido del tópico. QoS 1 confirma la recepción en cada
-tramo donde se entrega el mensaje y admite duplicados. La prueba se realiza
-con el broker en funcionamiento durante toda la secuencia. La persistencia
-del broker, una sesión que sobrevive a la desconexión y un mensaje retenido
-son mecanismos distintos.
+1. Con ambos suscriptores conectados, publica el **201** y muestra el mismo
+   `eventoId` en los dos clientes.
+2. Pulsa **Disconnect** solo en `sub-notificaciones`. Publica el **202** y
+   muestra que Auditoría lo recibe mientras Notificaciones está desconectada.
+3. Pulsa **Connect** en Notificaciones antes de que pasen 300 segundos.
+   Comprueba que aparece el **202** al reanudarse la sesión. La segunda
+   publicación alcanza a ambos suscriptores en momentos distintos.
+
+Mosquitto mantiene la suscripción y el mensaje QoS 1 pendiente en el
+estado de sesión. El mismo ID de cliente permite reanudarla. El broker
+permanece activo durante la demostración y su configuración local conserva
+este estado en memoria.
 
 ## Alternativa con MQTTX CLI
 
@@ -117,10 +112,10 @@ registra el mismo JSON en ambos suscriptores, con QoS 1, y los PUBACK del broker
 y los clientes. El alcance de la prueba es el intercambio MQTT con los dos
 suscriptores conectados.
 
-La [traza de la prueba de desconexión](../evidencias/carlos-mqtt/evidencia%20practica/06-desconexion-auditoria.txt)
-se obtuvo con `mosquitto_pub` y `mosquitto_sub` contra Mosquitto local. El
-registro muestra los tres eventos en Notificaciones y solo el primero y el
-tercero en Auditoría.
+La [traza de la sesión persistente](../evidencias/carlos-mqtt/evidencia%20practica/07-reanudacion-notificaciones.txt)
+se obtuvo con `mosquitto_pub` y `mosquitto_sub`. Registró dos publicaciones
+y muestra cómo Mosquitto recuperó la sesión de Notificaciones y le entregó
+el **202** al reconectar.
 
 - [Especificación MQTT 5.0](https://docs.oasis-open.org/mqtt/mqtt/v5.0/os/mqtt-v5.0-os.html)
 - [Guía de MQTTX Desktop](https://mqttx.app/docs/get-started)

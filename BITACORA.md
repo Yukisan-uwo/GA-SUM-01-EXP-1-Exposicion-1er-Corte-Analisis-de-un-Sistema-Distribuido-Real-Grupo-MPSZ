@@ -510,3 +510,9 @@ Utilicé ChatGPT como apoyo para localizar los apartados académicos pertinentes
   antes de la segunda y vuelve a suscribirse antes de la tercera.
 - Se verificó el resultado con clientes de línea de comandos de Mosquitto
   y se guardó la traza. La guía describe cómo repetirlo en MQTTX Desktop.
+
+### 3 de diciembre de 2026 · Reanudación de sesión en MQTT
+
+- Se verificó una práctica de dos envíos. En el segundo, Mosquitto entregó
+  el evento a Auditoría y lo dejó pendiente para Notificaciones, que lo
+  recibió al reanudar su sesión con el mismo identificador.
